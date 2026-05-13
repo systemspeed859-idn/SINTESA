@@ -19,7 +19,7 @@ const remoteStatus = document.getElementById('remoteStatus');
 let currentUser = null;
 let reports = [];
 let remoteEnabled = true;
-const REMOTE_API = '/api/reports';
+const REMOTE_API = 'https://sintesa-production.up.railway.app/api/reports';
 
 function loadReports() {
     try {
