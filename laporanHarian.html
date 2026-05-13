@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Harian - SINTESA</title>
+    <link rel="stylesheet" href="css/laporanHarian.css">
+</head>
+<body>
+    <div class="main-body">
+        <div class="header">
+            <button class="hamburger" id="hamburgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1>Laporan Harian</h1>
+        </div>
+
+        <div class="container">
+            <header>
+                <p>Pengguna dapat mengisi dan mengedit laporan harian. Setiap perubahan tersimpan dengan history.</p>
+                <div class="live-time">Waktu saat ini: <span id="currentTime"></span></div>
+            </header>
+            <div class="sync-status" id="remoteStatus">Sinkronisasi otomatis via proxy server sedang aktif.</div>
+        <section class="report-area hidden" id="reportArea">
+            <div class="page-header">
+                <div>
+                    <span class="label">Masuk sebagai:</span>
+                    <span id="currentUser"></span>
+                    <div id="userNote" class="user-note"></div>
+                </div>
+                <div class="page-actions">
+                    <button id="backButton" class="secondary">Kembali ke Dashboard</button>
+                    <button id="logoutButton" class="secondary">Logout</button>
+                </div>
+            </div>
+
+            <div class="report-form-card">
+                <h2>Isi / Edit Laporan</h2>
+                <div class="alert" id="reportMessage"></div>
+                <form id="reportForm">
+                    <input type="hidden" id="reportId">
+
+                    <label for="reportDate">Tanggal</label>
+                    <input type="date" id="reportDate" required>
+
+                    <label for="reportTask">Tugas</label>
+                    <input type="text" id="reportTask" placeholder="Masukkan tugas" required>
+
+                    <label for="reportNotes">Catatan</label>
+                    <textarea id="reportNotes" rows="4" placeholder="Tambahkan catatan tugas"></textarea>
+
+                    <button type="submit">Simpan Laporan</button>
+                </form>
+            </div>
+
+            <div class="report-list-card">
+                <h2>Daftar Laporan</h2>
+                <table class="report-table" id="reportTable">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Tanggal</th>
+                            <th>Tugas</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="notes-card hidden" id="notesCard">
+                <h2>Catatan Laporan</h2>
+                <div id="noteContent"></div>
+                <button id="closeNotes" class="secondary">Tutup Catatan</button>
+            </div>
+
+            <div class="history-card hidden" id="historyCard">
+                <h2>History Perubahan</h2>
+                <div id="historyList"></div>
+                <button id="closeHistory" class="secondary">Tutup History</button>
+            </div>
+        </section>
+    </div>
+
+    <nav class="navigation" id="navigation">
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="laporanHarian.html">Laporan Harian</a></li>
+            <li><a href="#" id="logoutNav">Logout</a></li>
+        </ul>
+    </nav>
+
+    <script src="js/laporanHarian.js"></script>
+    <script>
+        // Hamburger menu functionality
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navigation = document.getElementById('navigation');
+
+        hamburgerBtn.addEventListener('click', function() {
+            navigation.classList.toggle('active');
+        });
+
+        // Close navigation when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            if (!navigation.contains(event.target) && !hamburgerBtn.contains(event.target)) {
+                navigation.classList.remove('active');
+            }
+        });
+
+        // Logout from navigation
+        document.getElementById('logoutNav').addEventListener('click', function() {
+            sessionStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

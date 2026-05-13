@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Storage - SINTESA</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        textarea { width: 100%; height: 100px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Debug Storage - SINTESA</h1>
+
+    <div class="debug-section">
+        <h2>Session Storage (currentUser)</h2>
+        <p>Current: <span id="sessionData">None</span></p>
+        <button onclick="checkSession()">Check Session</button>
+        <button onclick="clearSession()">Clear Session</button>
+    </div>
+
+    <div class="debug-section">
+        <h2>Local Storage (sintesa-laporan-harian)</h2>
+        <p>Current: <span id="localData">None</span></p>
+        <textarea id="localInput" placeholder="Enter JSON data to save"></textarea>
+        <button onclick="checkLocal()">Check Local</button>
+        <button onclick="saveLocal()">Save to Local</button>
+        <button onclick="clearLocal()">Clear Local</button>
+    </div>
+
+    <div class="debug-section">
+        <h2>Test Login</h2>
+        <button onclick="simulateLogin('jafar')">Login as Jafar</button>
+        <button onclick="simulateLogin('aulia')">Login as Aulia</button>
+        <button onclick="simulateLogin('atmawijaya')">Login as Atmawijaya</button>
+    </div>
+
+    <div class="debug-section">
+        <h2>Navigation</h2>
+        <button onclick="goToIndex()">Go to Index</button>
+        <button onclick="goToDashboard()">Go to Dashboard</button>
+        <button onclick="goToLaporan()">Go to Laporan Harian</button>
+    </div>
+
+    <script>
+        function checkSession() {
+            const data = sessionStorage.getItem('currentUser');
+            document.getElementById('sessionData').textContent = data || 'None';
+        }
+
+        function clearSession() {
+            sessionStorage.removeItem('currentUser');
+            checkSession();
+        }
+
+        function checkLocal() {
+            const data = localStorage.getItem('sintesa-laporan-harian');
+            document.getElementById('localData').textContent = data || 'None';
+            document.getElementById('localInput').value = data || '';
+        }
+
+        function saveLocal() {
+            const data = document.getElementById('localInput').value;
+            if (data) {
+                try {
+                    JSON.parse(data); // Validate JSON
+                    localStorage.setItem('sintesa-laporan-harian', data);
+                    checkLocal();
+                    alert('Data saved successfully!');
+                } catch (e) {
+                    alert('Invalid JSON: ' + e.message);
+                }
+            }
+        }
+
+        function clearLocal() {
+            localStorage.removeItem('sintesa-laporan-harian');
+            checkLocal();
+        }
+
+        function simulateLogin(username) {
+            const users = {
+                'jafar': { username: 'jafar', displayName: 'Jafar', password: 'kuaro1234' },
+                'aulia': { username: 'aulia', displayName: 'Aulia Rahman', password: 'kuaro1234' },
+                'atmawijaya': { username: 'atmawijaya', displayName: 'Atmawijaya Isolihin S.P', password: 'kuaro1234' }
+            };
+
+            const user = users[username];
+            if (user) {
+                sessionStorage.setItem('currentUser', JSON.stringify(user));
+                checkSession();
+                alert(`Logged in as ${user.displayName}`);
+            }
+        }
+
+        function goToIndex() { window.location.href = 'index.html'; }
+        function goToDashboard() { window.location.href = 'dashboard.html'; }
+        function goToLaporan() { window.location.href = 'laporanHarian.html'; }
+
+        // Load initial data
+        checkSession();
+        checkLocal();
+    </script>
+</body>
+</html>

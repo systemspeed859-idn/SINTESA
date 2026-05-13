@@ -1,0 +1,15 @@
+{
+  "name": "sintesa-jsonbin-proxy",
+  "version": "1.0.0",
+  "description": "Proxy server untuk sinkronisasi JSONBin yang aman",
+  "main": "server.js",
+  "scripts": {
+    "start": "cmd /c \"\"C:\\Program Files\\nodejs\\node.exe\" server.js\""
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  }
+}

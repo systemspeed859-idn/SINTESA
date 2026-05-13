@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login SINTESA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-card">
+        <h1>Login SINTESA</h1>
+        <p>Sistem Integrasi & Sinkronisasi Laporan</p>
+        <div class="error-message" id="errorMessage"></div>
+        <form id="loginForm">
+            <label for="username">Nama Pengguna</label>
+            <input type="text" id="username" name="username" placeholder="Masukkan nama pengguna" autocomplete="username" />
+
+            <label for="password">Kata Sandi</label>
+            <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" autocomplete="current-password" />
+
+            <button type="submit">Masuk</button>
+        </form>
+        <div class="helper">
+          <strong>jika error login, contact <a href="https://wa.me/085252038735">administrator</a></strong>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 Iswanto. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        window.addEventListener('load', function() {
+            alert('Website dalam pengembangan');
+        });
+    </script>
+</body>
+</html>

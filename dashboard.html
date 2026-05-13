@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard SINTESA</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="main-body">
+        <div class="header">
+            <button class="hamburger" id="hamburgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1>Dashboard SINTESA<br>(Sistem Integrasi & Sinkronisasi Laporan)</h1>
+        </div>
+        <p>Selamat datang di dashboard. Berikut adalah daftar pekerja dan tugasnya:</p>
+        <table class="worker-table">
+            <thead>
+                <tr>
+                    <th>Nama Pekerja</th>
+                    <th>Tugas</th>
+                    <th>Posisi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Jafar Sodiq S.Sos</td>
+                    <td>Pemeriksa dan Evaluasi Laporan</td>
+                    <td>Kepala Unit Pelayanan</td>
+                </tr>
+                <tr>
+                    <td>Raudah S.E</td>
+                    <td>Laporan Keuangan Mingguan dan Bulanan</td>
+                    <td>Kasir</td>
+                </tr>
+                <tr>
+                    <td>Atmawijaya Isolihin S.P</td>
+                    <td>Laporan Kebocoran Pipa Distribusi dan Tertier Bulanan</td>
+                    <td>Staff Distribusi</td>
+                </tr>
+                <tr>
+                    <td>Aulia Rahman</td>
+                    <td>Laporan Pencatatan meter harian, Survei Harian dan Pergantian Watermeter Bulanan</td>
+                    <td>Staff Pencatat Meter</td>
+                </tr>
+                <tr>
+                    <td>Darlansyah</td>
+                    <td>Laporan Teknik Harian</td>
+                    <td>Staff Operator</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <nav class="navigation" id="navigation">
+        <ul>
+            <li><a href="laporanHarian.html">Laporan Harian</a></li>
+            <li><a href="#">Laporan Mingguan</a></li>
+            <li><a href="#">Laporan Bulanan</a></li>
+            <li><a href="#">Pengaturan Akun</a></li>
+            <li><a href="index.html">Logout</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navigation = document.getElementById('navigation');
+
+        hamburgerBtn.addEventListener('click', function() {
+            navigation.classList.toggle('active');
+        });
+
+        // Close navigation when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            if (!navigation.contains(event.target) && !hamburgerBtn.contains(event.target)) {
+                navigation.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
